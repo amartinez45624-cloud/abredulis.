@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abredulis Restaurante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --rojo:#cf2e2e;
+      --verde:#2e7d32;
+      --amarillo:#f7b500;
+      --crema:#fff7ea;
+      --cafe:#e9a55b;
+      --negro:#f13030;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--crema);color:var(--negro);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    a{color:inherit}
+    header{
+      background:
+        radial-gradient(1200px 400px at 10% -20%, #ead942 0%, rgba(231, 121, 66, 0) 60%),
+        radial-gradient(900px 300px at 90% -10%, #eb4d4d 0%, rgba(227, 24, 24, 0) 60%),
+        #fff;
+      border-bottom:6px solid var(--verde);
+      position:sticky; top:0; z-index:20;
+    }
+    .wrap{width:min(1100px, 96%); margin-inline:auto}
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    nav a{margin:0 10px; padding:8px 12px; text-decoration:none; font-weight:700; border-radius:8px}
+    nav a:hover{background:var(--verde); color:#fff}
+    .logo{display:flex; align-items:center; gap:14px}
+    .logotype{font-family:"Alfa Slab One", serif; font-size: clamp(28px, 4vw, 46px); line-height:1; letter-spacing:1px; color:var(--cafe);}
+    .badge{font-weight:800; color:#fff; background:var(--rojo); padding:4px 10px; border-radius:999px; font-size:12px; letter-spacing:.8px}
+    .hero{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:20px; padding:28px 0 30px;
+    }
+    .hero-card{
+      background:#fff; border:1px solid #f0e1c7; border-radius:16px; padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.06)
+    }
+    .hero h1{font-family:"Alfa Slab One", serif; font-size: clamp(28px, 5vw, 56px); margin:10px 0 6px; color:var(--cafe)}
+    .hero p.lead{font-size:clamp(16px, 2.2vw, 20px); margin:0 0 12px}
+    .pill{display:inline-flex; align-items:center; gap:8px; background:var(--verde); color:#fff; padding:8px 12px; border-radius:100px; font-weight:700; margin:6px 6px 0 0}
+    .hours{display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{display:inline-block; padding:12px 16px; font-weight:800; border-radius:10px; text-decoration:none; border:2px solid var(--negro)}
+    .btn.primary{background:var(--rojo); color:#fff; border-color:var(--rojo)}
+    .btn.light{background:#fff}
+    .hero-photos{display:grid; grid-template-columns:1fr; gap:14px}
+    .hero-photos img{width:100%; height:200px; object-fit:cover; border-radius:16px}
+    .marquee{
+      background: repeating-linear-gradient(45deg, #fff0e8 0 10px, #fff6ef 10px 20px);
+      border-top:2px dashed #e4cbb0; border-bottom:2px dashed #e4cbb0;
+      padding:10px 0; margin:12px 0 24px; font-weight:800; text-align:center;
+    }
+    .marquee span{background:#fff; display:inline-block; padding:8px 14px; border-radius:100px; border:2px solid var(--rojo)}
+    h2.section{font-family:"Alfa Slab One", serif; font-size: clamp(24px, 3vw, 36px); color:var(--cafe); margin:16px 0 6px}
+    .ribbon{display:inline-block; background:var(--rojo); color:#fff; padding:6px 12px; border-radius:8px; font-weight:800; letter-spacing:.6px}
+    .menu{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+    .card{background:#fff; border:1px solid #f0e1c7; border-radius:14px; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.05)}
+    .card img{width:100%; height:150px; object-fit:cover}
+    .card h3{margin:10px 12px 4px; font-size:18px}
+    .it{display:flex; justify-content:space-between; gap:10px; padding:6px 12px; border-top:1px dashed #efdfc5}
+    .it b{font-weight:800}
+    .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+    .gallery img{width:100%; height:200px; object-fit:cover; border-radius:12px}
+    .foot{background:#101010; color:#fff; padding:28px 0; margin-top:30px}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; background:#1f1f1f; border-radius:999px}
+    .map{width:100%; height:240px; border:0; border-radius:12px}
+    @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+    /* Simple folk pattern under header */
+    .pattern{
+      height:10px; background:
+      repeating-linear-gradient(90deg,
+        var(--rojo) 0 16px, #fff 16px 20px,
+        var(--verde) 20px 36px, #fff 36px 40px,
+        var(--amarillo) 40px 56px, #fff 56px 60px);
+      border-bottom:4px solid var(--cafe);
+    }
+    .svg-chili{width:56px; height:56px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="logo">
+      <!-- Simple chili SVG icon -->
+      <svg class="svg-chili" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+        <path d="M93 28c9 2 21-8 26-4 6 5-2 18-8 22-10 8-31 16-58 7-21-7-31-2-40 16-3 6-10 6-12-1C-1 44 23 20 52 24c12 2 23 7 41 4z" fill="#cf2e2e"/>
+        <path d="M93 28c8 2 21-8 26-4-7 2-18 11-25 13-11 3-24 2-38 0 17 0 27-7 37-9z" fill="#8b1f1f"/>
+        <path d="M89 22c2-7 9-12 16-12 5 0 8 2 11 5-9-2-18 2-23 7-1 1-2 1-4 0z" fill="#2e7d32"/>
+      </svg>
+      <div>
+        <div class="logotype">ABREDULIS</div>
+        <div class="badge">RESTAURANTE MEXICANO</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#menu">Menú</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+  <div class="pattern"></div>
+</header>
+
+<main class="wrap">
+<section class="hero" aria-labelledby="bienvenida">
+  <div class="hero-card">
+    <h1 id="bienvenida">Bienvenidos a Abredulis</h1>
+    <p class="lead">Sabor auténtico, recetas de casa y antojos al carbón. ¡Pásale!</p>
+    <div class="pill">🕗 Lunes a domingo · 8:00 am — 9:00 pm</div>
+    <div class="pill">📍 Boulevard Bicentenario #20</div>
+    <div class="cta">
+      <a class="btn primary" href="#menu">Ver Menú</a>
+      <a class="btn light" href="https://wa.me/4481017136" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn light" href="tel:+524481017136">Llamar</a>
+    </div>
+
+    <!-- Aquí va el logo debajo de los botones -->
+    <div style="margin-top:18px; text-align:center">
+      <img src="logo.png" 
+           alt="Logo Abredulis" 
+           style="max-width:200px; width:100%; height:auto; object-fit:contain;">
+    </div>
+  </div>
+
+  <div class="hero-photos">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.7rVcMKdRKMFJ4ICRrxo01AHaE_?pid=Api&P=0&h=180" alt="DESAYUNOS">
+    <img src="https://as2.ftcdn.net/v2/jpg/04/68/68/71/1000_F_468687127_ZeBBVVGTMRdMugJgZej40qJhOiMKslnr.jpg" alt="ENTRADAS">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.5xbZ_YUc0AWvtt2xn24iTAHaE8?pid=Api&P=0&h=180" alt="BARRA">
+  </div>
+</section>
+
+
+  <div class="marquee">
+    <span>🔥 PROMO: 1 kg de camarón al mojo, ajillo o a la diabla — $280</span>
+
+  </div>
+
+  <section id="menu">
+    <h2 class="section">Menú</h2>
+
+    <div class="menu">
+      <article class="card">
+        <img src="https://keviniscooking.com/wp-content/uploads/2023/01/Enfrijoladas-10.jpg" alt="Desayunos mexicanos con chilaquiles">
+        <h3><span class="ribbon">Desayunos</span></h3>
+        <div class="it"><span>Opción 1: Café + Jugo/Fruta + Chilaquiles</span><b>$110</b></div>
+        <div class="it"><span>Opción 2: Café + Jugo/Fruta + Huevos rancheros o divorciados</span><b>$130</b></div>
+        <div class="it"><span>Opción 3: Café + Jugo/Fruta + Enfrijoladas</span><b>$115</b></div>
+        <div class="it"><span>Opción 4: Café + Jugo/Fruta + Hot cakes</span><b>$105</b></div>
+        <div class="it"><span>Extras: Pollo +$20 · Huevo +$15 · Carne asada +$35</span><b></b></div>
+        <div class="it"><span>Incluye refill en café americano o de olla</span><b></b></div>
+      </article>
+
+      <article class="card">
+        <img src=https://inmamamaggieskitchen.com/wp-content/uploads/2020/05/Huevos-con-Jamon.jpg" alt="Huevos al gusto mexicanos">
+        <h3><span class="ribbon">Huevos</span></h3>
+        <div class="it"><span>Rancheros · Divorciados</span><b>$85</b></div>
+        <div class="it"><span>Revuelto con jamón</span><b>$85</b></div>
+        <div class="it"><span>Revuelto con chorizo</span><b>$70</b></div>
+        <div class="it"><span>Enfrijoladas</span><b>$80</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://img.freepik.com/fotos-premium/guacamole-tradicional-mexicano-molcajete-papas-fritas-tortilla_35766-13335.jpg" alt="Entradas mexicanas">
+        <h3><span class="ribbon">Entradas</span></h3>
+        <div class="it"><span>Molcajete de aguacate c/ salsa y chicharrón</span><b>$35</b></div>
+        <div class="it"><span>Molcajete de nopal asado c/ salsa y chicharrón</span><b>$35</b></div>
+        <div class="it"><span>Orden de guacamole c/ chicharrón</span><b>$60</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://www.recetasderechupete.com/wp-content/uploads/2021/04/sopa-mexicana-de-tortilla-Sopa-Azteca-1-1200x828.jpg" alt="Sopa azteca y caldos">
+        <h3><span class="ribbon">Caldos y sopas</span></h3>
+        <div class="it"><span>Sopa azteca</span><b>$60</b></div>
+        <div class="it"><span>Caldo tlalpeño</span><b>$60</b></div>
+        <div class="it"><span>Frijoles charros</span><b>$65</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.njJThlU8Unx0wAyXP1o6zwHaEK?pid=Api&P=0&h=180" alt="Platos tradicionales mexicanos">
+        <h3><span class="ribbon">Menú Mexicano</span></h3>
+        <div class="it"><span>Chiles en nogada (temporada)</span><b>$90</b></div>
+        <div class="it"><span>Mole rojo</span><b>$135</b></div>
+        <div class="it"><span>Enmoladas rojas</span><b>$90</b></div>
+        <div class="it"><span>Enchiladas verdes c/ pollo</span><b>$165</b></div>
+        <div class="it"><span>Enchiladas verdes c/ carne</span><b>$80</b></div>
+        <div class="it"><span>Enchiladas con arrachera</span><b>$99</b></div>
+        <div class="it"><span>Flautas con pollo</span><b>$99</b></div>
+        <div class="it"><span>Milanesa de res con papas</span><b>$99</b></div>
+        <div class="it"><span>Pechuga a la plancha</span><b>$115</b></div>
+        <div class="it"><span>Pechuga empanizada</span><b>$110</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://i.pinimg.com/originals/16/82/23/16822360d141b8842439b3841b9c7f0e.jpg" alt="Parrillada para compartir">
+        <h3><span class="ribbon">Parrilladas</span></h3>
+        <div class="it"><span>Parrillada para 2 (frijoles charros, chuletas, chorizo, nopalitos, cebollitas)</span><b>$180</b></div>
+        <div class="it"><span>Parrillada con arrachera para 2</span><b>$290</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://recipes.net/wp-content/uploads/2023/05/longhorn-steakhouse-t-bone-steak_d68919ceddb8b5e456562776e4fa841a.jpeg" alt="Cortes al carbón">
+        <h3><span class="ribbon">Carnes al carbón</span></h3>
+        <div class="it"><span>T-Bone (con ensalada de manzana)</span><b>$290</b></div>
+        <div class="it"><span>Rib Eye (con guacamole c/ chicharrón)</span><b>$340</b></div>
+        <div class="it"><span>Porterhouse (con papas a la francesa y ensalada)</span><b>$230</b></div>
+        <div class="it"><span>Arrachera (con frijoles, cebollita y nopal)</span><b>$230</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://i.pinimg.com/originals/d8/11/4a/d8114ad8d46914dd87614f78a63cf652.jpg" alt="Platos infantiles">
+        <h3><span class="ribbon">Pal’ chilpayate</span></h3>
+        <div class="it"><span>Consomé de pollo con arroz</span><b>$45</b></div>
+        <div class="it"><span>Quesadillas con pollo</span><b>$45</b></div>
+        <div class="it"><span>Quesadilla sencilla</span><b>$25</b></div>
+        <div class="it"><span>Hamburguesa con papas a la francesa</span><b>$75</b></div>
+        <div class="it"><span>Orden de papas a la francesa</span><b>$20</b></div>
+        <div class="it"><span>Papas gajo</span><b>$30</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.P8SVaNjtTP3ENWkwGYZxpgHaE7?pid=Api&P=0&h=180" alt="Ensaladas frescas">
+        <h3><span class="ribbon">Ensaladas</span></h3>
+        <div class="it"><span>Nopal con queso panela asado</span><b>$60</b></div>
+        <div class="it"><span>César</span><b>$70</b></div>
+        <div class="it"><span>3 lechugas con manzana y nuez</span><b>$70</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://www.gastrolabweb.com/u/fotografias/m/2021/3/25/f1280x720-10704_142379_5050.jpg" alt="Cocteles de camarón y pulpo">
+        <h3><span class="ribbon">Mariscos & Pescados</span></h3>
+        <div class="it"><span>Cóctel de camarón</span><b>$95</b></div>
+        <div class="it"><span>Cóctel camarón y pulpo</span><b>$105</b></div>
+        <div class="it"><span>Filete empanizado / a la diabla / al ajillo / al mojo</span><b>$95–$140</b></div>
+        <div class="it"><span>Camarones: empanizados / diabla / mojo / ajillo / aguachile</span><b>$150</b></div>
+        <div class="it"><span>Tostadas de camarón / pulpo / combinada</span><b>$45–$65</b></div>
+        <div class="it"><span>Caldo de camarón (chico/grande) · Sopa de mariscos</span><b>$70–$140</b></div>
+        <div class="it"><span>Mojarras (según tamaño) + Mojo / Ajillo</span><b>+$35</b></div>
+      </article>
+
+      <article class="card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP._RIeQTWssN8o4PlfcXpErgHaDt?pid=Api&P=0&h=180" alt="Bebidas y micheladas">
+        <h3><span class="ribbon">Bebidas</span></h3>
+        <div class="it"><span>Refresco de vidrio</span><b>$22</b></div>
+        <div class="it"><span>Coca-Cola de vidrio</span><b>$25</b></div>
+        <div class="it"><span>Jarra de agua del día (fruta)</span><b>$68</b></div>
+        <div class="it"><span>Piñada / Conga</span><b>$30 / $35</b></div>
+        <div class="it"><span>Micheladas y Cheladas (chica/grande)</span><b>$68 / $80</b></div>
+        <div class="it"><span>Cielo rojo (chico/grande)</span><b>$68 / $75</b></div>
+        <div class="it"><span>La Venenosa (caguama con clamato y chamoy)</span><b>$90</b></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="galeria">
+  <h2 class="section">Galería</h2>
+  <div class="carousel">
+    <div class="slides">
+      <img src="https://www.gob.mx/cms/uploads/image/file/433048/Chile_en_nogada_1.jpg" alt="Chiles mexicanos">
+      <img src="https://inspiretraveleat.com/wp-content/uploads/2023/04/best-easy-carajillo-recipe-2-768x1024.jpg" alt="Bar">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.JD6o6SNh-rY9YhdiKmZgEwHaE8?pid=Api&P=0&h=180" alt="Pozole con acompañantes">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.avmU3ioYAozgdXJ11sx_8QHaEc?pid=Api&P=0&h=180" alt="Tortillas recién hechas">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.x34cQRirFgjlbUW9Z7HbSgHaEw?pid=Api&P=0&h=180" alt="Chiles mexicanos">
+       <img src="https://i.pinimg.com/originals/5d/c9/b4/5dc9b4bf5ac1d10f144c67427f9679c5.jpg" alt="Chiles mexicanos">
+    </div>
+    <button class="prev">❮</button>
+    <button class="next">❯</button>
+  </div>
+</section>
+
+<style>
+.carousel{
+  position:relative; max-width:700px; margin:auto; overflow:hidden; border-radius:12px;
+}
+.carousel .slides{
+  display:flex; transition:transform .5s ease-in-out;
+}
+.carousel img{
+  min-width:100%; height:400px; object-fit:cover;
+}
+.carousel button{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(0,0,0,.5); color:#fff; border:none; padding:12px; border-radius:50%;
+  cursor:pointer; font-size:20px;
+}
+.carousel .prev{left:10px}
+.carousel .next{right:10px}
+</style>
+
+<script>
+let index=0;
+const slides=document.querySelector(".carousel .slides");
+const total=document.querySelectorAll(".carousel img").length;
+
+function showSlide(i){
+  index=(i+total)%total;
+  slides.style.transform=`translateX(-${index*100}%)`;
+}
+
+document.querySelector(".next").onclick=()=>showSlide(index+1);
+document.querySelector(".prev").onclick=()=>showSlide(index-1);
+
+// Autoplay cada 5 segundos
+setInterval(()=>showSlide(index+1),5000);
+</script>
+
+  <section id="contacto" class="grid-2" style="margin-top:22px">
+    <div>
+      <h2 class="section">Visítanos</h2>
+      <p><span class="chip">📍 Boulevard Bicentenario#20 Pebro Escobedo Queretaro</span></p>
+      <p><span class="chip">🕗 Lunes a domingo · 8:00 am — 9:00 pm</span></p>
+      <p><a class="btn primary" href="https://maps.app.goo.gl/8hggrn5hV1fFp1WW6" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Boulevard%20Bicentenario%2020&output=embed"></iframe>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap grid-2">
+    <div>
+      <div class="logotype" style="color:#e3d8d8">ABREDULIS</div>
+      <p style="opacity:.8">© <span id="y"></span> Abredulis Restaurante · 🥑 “Donde México se disfruta en la mesa.”.</p>
+    </div>
+    <div>
+      <p><strong>Reservas y pedidos:</strong></p>
+      <p>📞 +52 448 101 7136· <a /a></p>
+      <p>WhatsApp: <a href="https://wa.me/4481017136" target="_blank" rel="noopener">Enviar mensaje</a></p>
+    </div>
+  </div>
+  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</footer>
+</body>
+</html>"""
+
+with open("/mnt/data/abredulis.html", "w", encoding="utf-8") as f:
+    f.write(html)
+
+"/mnt/data/abredulis.html"
